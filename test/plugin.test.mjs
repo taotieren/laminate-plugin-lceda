@@ -9,6 +9,7 @@ import {
   execute,
   initialize,
   readLcedaContext,
+  registerLaminateApi,
 } from '../dist/index.js';
 
 test('initialize reports read-only capabilities', async () => {
@@ -81,4 +82,26 @@ test('readLcedaContext extracts project and page names', async () => {
 
 test('readLcedaContext rejects unavailable editor APIs', async () => {
   await assert.rejects(() => readLcedaContext({}), /document APIs are unavailable/);
+});
+
+test('registerLaminateApi exposes external entry points', () => {
+  const registered = [];
+  const eda = {
+    sys_ExternalApi: {
+      register(namespace, name, callFn) {
+        registered.push({ namespace, name, callFn });
+      },
+    },
+  };
+  const result = registerLaminateApi(eda);
+  assert.equal(result.namespace, 'laminate');
+  assert.deepEqual(
+    registered.map((entry) => entry.name),
+    ['initialize', 'execute', 'readContext'],
+  );
+  assert.ok(registered.every((entry) => typeof entry.callFn === 'function'));
+});
+
+test('registerLaminateApi rejects missing external API', () => {
+  assert.throws(() => registerLaminateApi({}), /sys_ExternalApi.register is unavailable/);
 });

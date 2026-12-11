@@ -18,6 +18,8 @@ export {
 export type { Capabilities, CommandEnvelope, CommandName, CommandResult } from './protocol.js';
 export { readLcedaContext } from './lceda.js';
 export type { LcedaContext } from './lceda.js';
+export { registerLaminateApi } from './extension.js';
+export type { RegistrationResult } from './extension.js';
 
 export interface Transport {
   call(envelope: CommandEnvelope): Promise<CommandResult>;

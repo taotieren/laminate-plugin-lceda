@@ -19,6 +19,13 @@ const context = await readLcedaContext(globalThis.eda);
 const result = await execute('netlist_export', { path: context.projectId });
 ```
 
+When running inside EasyEDA, `registerLaminateApi(eda)` registers
+`external.laminate.initialize/execute/readContext` via
+`eda.sys_ExternalApi.register`, so CLI `doc external` and bridge clients can
+discover and call the plugin. The Rust `EasyedaBridgeBackend` speaks the
+easyeda-api skill's loopback bridge (`GET /health`, `POST /execute`) on ports
+49620-49629; set `LAMINATE_EASYEDA_BRIDGE_PORT` to pin a specific port.
+
 Supported commands mirror `laminate-core`: `health`, `project_info`,
 `netlist_export`, `pcb_netlist_export`, `netlist_diff`, `thermal_input`,
 `thermal_profile`, `cad_export`, `verify_thermal`. Unknown commands and unsafe
