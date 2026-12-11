@@ -1,0 +1,20 @@
+{
+  "name": "laminate-lceda",
+  "uuid": "3f9c1a6d5b8e4f02a7c4d9e6b1f83025",
+  "displayName": "Laminate for EasyEDA",
+  "description": "Laminate plugin for EasyEDA: delegates EDA access to the Laminate runtime",
+  "version": "0.1.0",
+  "publisher": "taotieren",
+  "engines": {
+    "eda": ">=4.1.70"
+  },
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/taotieren/laminate-plugin-lceda"
+  },
+  "entry": "./dist/index",
+  "dependentExtensions": {
+    "bded3619ce6a4e60a35c7f4a84739702": {}
+  }
+}

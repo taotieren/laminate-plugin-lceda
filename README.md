@@ -22,9 +22,19 @@ const result = await execute('netlist_export', { path: context.projectId });
 When running inside EasyEDA, `registerLaminateApi(eda)` registers
 `external.laminate.initialize/execute/readContext` via
 `eda.sys_ExternalApi.register`, so CLI `doc external` and bridge clients can
-discover and call the plugin. The Rust `EasyedaBridgeBackend` speaks the
-easyeda-api skill's loopback bridge (`GET /health`, `POST /execute`) on ports
-49620-49629; set `LAMINATE_EASYEDA_BRIDGE_PORT` to pin a specific port.
+discover and call the plugin.
+
+`extension.json` declares the official **Run API Gateway** extension as a
+market dependency via its store UUID
+`bded3619ce6a4e60a35c7f4a84739702`. Installing this package from the EasyEDA
+extension store should pull that gateway in automatically; this plugin does not
+reimplement the gateway. The Rust `EasyedaBridgeBackend` speaks the gateway's
+loopback bridge (`GET /health`, `POST /execute`) on ports 49620-49629; set
+`LAMINATE_EASYEDA_BRIDGE_PORT` to pin a specific port.
+
+Note: EasyEDA documents `dependentExtensions` as `feature / in working`, so the
+automatic-pull behavior must be verified when the package is published to the
+market.
 
 Supported commands mirror `laminate-core`: `health`, `project_info`,
 `netlist_export`, `pcb_netlist_export`, `netlist_diff`, `thermal_input`,
