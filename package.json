@@ -1,0 +1,13 @@
+{
+  "name": "@laminate/plugin-lceda",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "description": "Thin LCEDA plugin for Laminate",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
