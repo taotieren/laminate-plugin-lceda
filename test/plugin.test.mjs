@@ -10,7 +10,7 @@ import {
   initialize,
   readLcedaContext,
   registerLaminateApi,
-} from '../dist/index.js';
+} from '../lib/index.js';
 
 test('initialize reports read-only capabilities', async () => {
   const capabilities = await initialize();
